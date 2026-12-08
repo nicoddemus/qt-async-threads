@@ -15,24 +15,17 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python: ["3.10", "3.11"]
-        qt-lib: ["pyqt5", "pyqt6", "pyside2", "pyside6"]
+        python: ["3.11", "3.12", "3.13", "3.14", "3.15"]
+        qt-lib: ["pyqt5", "pyqt6", "pyside6"]
         os: [ubuntu-latest, windows-latest]
-        include:
-          - python: "3.10"
-            tox-env: "py310"
-          - python: "3.11"
-            tox-env: "py311"
-        exclude:
-          - python: "3.11"
-            qt-lib: "pyside2"
 
     steps:
-    - uses: actions/checkout@v1
+    - uses: actions/checkout@v5
     - name: Set up Python
-      uses: actions/setup-python@v2
+      uses: actions/setup-python@v6
       with:
         python-version: ${{ matrix.python }}
+        allow-prereleases: true
     - name: Install mesa
       if: runner.os == 'Linux'
       run: |
@@ -45,4 +38,4 @@ jobs:
         pip install tox
     - name: Test
       run: |
-         tox -e ${{ matrix.tox-env }}-${{ matrix.qt-lib }} -- -ra --color=yes
+         tox -e py-${{ matrix.qt-lib }} -- -ra --color=yes

@@ -34,7 +34,7 @@ The objective of this library is to provide a simple and convenient way to impro
 UI responsiveness in existing Qt applications by using ``async/await``, while
 at the same time not requiring large scale refactorings.
 
-Supports `PyQt5`_, `PyQt6`_, `PySide2`_, and `PySide6`_ thanks to `qtpy`_.
+Supports `PyQt5`_, `PyQt6`_, and `PySide6`_ thanks to `qtpy`_.
 
 Example
 =======
@@ -159,7 +159,6 @@ Distributed under the terms of the `MIT`_ license.
 .. _MIT: https://github.com/pytest-dev/pytest-mock/blob/master/LICENSE
 .. _PyQt5: https://pypi.org/project/PyQt5/
 .. _PyQt6: https://pypi.org/project/PyQt6/
-.. _PySide2: https://pypi.org/project/PySide2/
 .. _PySide6: https://pypi.org/project/PySide6/
 .. _QThreads: https://doc.qt.io/qt-5/qthread.html
 .. _QtAsyncRunner: https://qt-async-threads.readthedocs.io/en/latest/reference.html#qt_async_threads.QtAsyncRunner

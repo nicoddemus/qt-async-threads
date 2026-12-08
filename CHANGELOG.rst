@@ -1,3 +1,10 @@
+UNRELEASED
+----------
+
+- Dropped support for Python 3.10.
+- Support Python 3.12, 3.13, 3.14, and 3.15.
+- `PySide2`_ is no longer tested, as it does not provide wheels for Python 3.11 or later.
+
 0.6.0
 -----
 
