@@ -1,5 +1,5 @@
-UNRELEASED
-----------
+0.7.0
+-----
 
 - Dropped support for Python 3.10.
 - Support Python 3.12, 3.13, 3.14, and 3.15.
