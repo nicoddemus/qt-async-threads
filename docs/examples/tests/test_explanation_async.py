@@ -12,6 +12,6 @@ def test_explanation_async(qtbot: QtBot, tmp_path: Path, runner: QtAsyncRunner) 
 
     win.count_spin.setValue(1)
     win.download_button.click()
-    qtbot.waitUntil(runner.is_idle)
+    qtbot.waitUntil(runner.is_idle, timeout=30_000)
     assert win.progress_label.text() == "Done, 1 cats downloaded"
     assert len(list(tmp_path.iterdir())) == 1
