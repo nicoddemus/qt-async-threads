@@ -82,3 +82,30 @@ warn_redundant_casts = true
 warn_return_any = true
 warn_unused_configs = true
 warn_unused_ignores = true
+
+[tool.tox]
+env_list = [
+  { product = [
+    { prefix = "py3", start = 11, stop = 15 },
+    ["pyqt5", "pyqt6", "pyside6"],
+  ] },
+]
+
+[tool.tox.env_run_base]
+extras = ["dev"]
+deps = [
+  { replace = "if", condition = "factor.pyqt5", then = ["PyQt5 >=5.12"], else = [], extend = true },
+  { replace = "if", condition = "factor.pyqt6", then = ["PyQt6 >=6.4"], else = [], extend = true },
+  { replace = "if", condition = "factor.pyside6", then = ["PySide6 >=6.4"], else = [], extend = true },
+]
+set_env = { QT_QPA_PLATFORM = "offscreen" }
+pass_env = ["DISPLAY", "XAUTHORITY", "USER", "USERNAME", "COLUMNS"]
+commands = [["pytest", { replace = "posargs", extend = true }]]
+
+[tool.tox.env.docs]
+base_python = ["python3.11"]
+use_develop = true
+deps = ["-r docs/requirements.txt"]
+commands = [
+  ["sphinx-build", "-W", "--keep-going", "-b", "html", "docs", "docs/_build/html", { replace = "posargs", extend = true }],
+]
