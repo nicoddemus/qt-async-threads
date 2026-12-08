@@ -46,7 +46,7 @@ Steps
 
    This cannot be undone: PyPI never accepts the same version twice, even after deleting it.
 
-6. Check the result::
+6. Check the result, picking the ``deploy`` run when ``gh run watch`` asks for one::
 
     gh run watch --repo nicoddemus/qt-async-threads --exit-status
     gh release view VERSION --repo nicoddemus/qt-async-threads
